@@ -23,11 +23,13 @@ def copy_directory_recursive(src_dir: Path, dest_dir: Path) -> None:
             copy_directory_recursive(entry, dest_path)
 
 
-def copy_static_to_public(project_root: Optional[Path] = None) -> None:
+def copy_static_to_site_output(
+    site_output_dir: Path,
+    project_root: Optional[Path] = None,
+) -> None:
     root = project_root or Path(__file__).resolve().parent.parent
     static_dir = root / "static"
-    public_dir = root / "public"
     if not static_dir.is_dir():
         raise FileNotFoundError(f"Source directory not found: {static_dir}")
-    clean_destination(public_dir)
-    copy_directory_recursive(static_dir, public_dir)
+    clean_destination(site_output_dir)
+    copy_directory_recursive(static_dir, site_output_dir)
